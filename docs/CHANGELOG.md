@@ -3,6 +3,7 @@ Changelog
 
 2.1.0 (Unreleased)
 ------------------
+- Enh: Move custom SCSS to the theme
 - Fix: Compatibility with HumHub 1.19
 - Chg: Rename `Module::$spaceAdminsGroupId` to `Module::$spaceHostsGroupId`
 - Cgh: Space hosts are now Space admins and moderators (they were only admins before)
