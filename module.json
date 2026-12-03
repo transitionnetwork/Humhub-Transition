@@ -3,10 +3,15 @@
     "name": "Transition Movement",
     "description": "",
     "keywords": [],
-    "version": "2.1.0",
+    "version": "3.0.0",
     "humhub": {
-        "minVersion": "1.19",
-        "maxVersion": "1.19"
+        "minVersion": "1.20",
+        "maxVersion": "1.20",
+        "modules": {
+            "clean-theme": {
+                "minVersion": "3.0.0"
+            }
+        }
     },
     "homepage": "https://cuzy.app",
     "authors": [

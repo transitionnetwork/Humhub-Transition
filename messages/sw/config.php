@@ -1,7 +1,23 @@
 <?php
-return array (
-  'Choose a space for each region. When a user registers a new account, depending on the region he choose, he will become a member to the corresponding space.' => 'Chagua nafasi kwa kila eneo. Mtumiaji anaposajili akaunti mpya, kulingana na eneo analochagua, atakuwa mwanachama wa nafasi inayolingana.',
-  'Default space' => 'Nafasi chaguomsingi',
-  'Default spaces' => 'Nafasi chaguomsingi',
-  'Region' => 'Mkoa',
-);
+
+return [
+    'Choose a space for each region. When a user registers a new account, depending on the region he choose, he will become a member to the corresponding space.' => 'Chagua nafasi kwa kila eneo. Mtumiaji anaposajili akaunti mpya, kulingana na eneo analochagua, atakuwa mwanachama wa nafasi inayolingana.',
+    'Default space' => 'Nafasi chaguomsingi',
+    'Default spaces' => 'Nafasi chaguomsingi',
+    'Region' => 'Mkoa',
+    '(no title)' => '',
+    'Conversations' => '',
+    'Created At' => '',
+    'Created By' => '',
+    'Deleted user' => '',
+    'No messages in this conversation.' => '',
+    'Open conversation' => '',
+    'Participants' => '',
+    'Read the conversation' => '',
+    'Search' => '',
+    'Title' => '',
+    '{count, plural, =1{1 participant} other{# participants}}' => '',
+    '{count} conversation' => '',
+    '{count} conversations' => '',
+    '{from}–{to} of {total} conversations' => '',
+];

@@ -4,12 +4,14 @@ HumHub module for the [Transition Movement](https://transitionnetwork.org/) It i
 
 ## Overview
 
-- Theme based on Clean Theme 2
+- Theme based on Clean Theme 3 (HumHub 1.20)
+- People directory: a pastel cover for the people without a banner image
+- Users don't edit their profile tags (they are set by the module, see "Space hosts"): "My Profile" has no "Tags" tab
 - On account creation, add membership to a space based on the profile field "Country"
 - Change the "Spaces" top menu button URL to add a filter showing the oldest spaces first
 - Possibility to specify a specific group with `Module::spaceAdminsGroupId` to sync all admin users of all spaces with the members of this group (see in configuration) and the members of the related default spaces (space members removal after group member removal).
 - Content sub-menu: Move "Report" entry to the top
-- Admin access to user DM's
+- Admin access to user DM's (Administration > Users > Conversations)
 - Each time the `members_map` table is updated (add, delete, change), update the User Profile field with internal name `Module::$profileFieldLatLngInternalName` with the new Lat/Lng. If not empty, use `lat_user` and `lng_user`. If empty, use `lat_zip_city` and `lng_zip_city`
 
 ### Space hosts (Space admin or moderators)
@@ -17,7 +19,7 @@ HumHub module for the [Transition Movement](https://transitionnetwork.org/) It i
 - Sync with the members of a specific group
 - For each space where the user is a host, a tag of the space name is attached to the user account
 
-In the file `protected/config/common.php`:
+In the file `config/common.php`:
 ```php
 ...
     'modules' => [
@@ -31,6 +33,22 @@ In the file `protected/config/common.php`:
 ```
 
 For the first sync, go to https://your-humhub.tld/transition/admin/sync-all-space-admins to add a full sync to the cron job
+
+### Embeddable pages
+
+Without the page layout, for an `iframe` on a third-party site: `/transition/embed/calendar`, `/transition/embed/space-stream?url=<space URL>`, `/transition/embed/profile?username=<username>` (or `?email=`), `/transition/embed/mail-conversation-sidebar` and `/transition/embed/notification-overview` (the last two for logged-in users).
+
+### Login with the SSO only
+
+The theme's SCSS (`themes/Transition/scss/_theme.scss`) hides the local login and registration forms. With HumHub 1.20, the user module can do it without CSS, in `config/common.php`:
+
+```php
+    'modules' => [
+        'user' => [
+            'showLoginForm' => false,
+        ],
+    ],
+```
 
 ## Installation
 

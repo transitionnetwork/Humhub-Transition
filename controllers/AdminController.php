@@ -22,7 +22,6 @@ use humhub\modules\user\models\fieldtype\Select;
 use humhub\modules\user\models\ProfileField;
 use humhub\modules\user\models\User;
 use Yii;
-use yii\data\ActiveDataProvider;
 use yii\helpers\BaseInflector;
 use yii\web\HttpException;
 
@@ -92,26 +91,15 @@ class AdminController extends Controller
     }
 
     /**
-     * Lists all mail conversations with pagination.
+     * Lists all mail conversations: a `DataTable` island, fed by `GET /api/v2/transition/conversation`.
      * URL: /transition/admin/conversations
      */
     public function actionConversations()
     {
-        $title = Yii::t('TransitionModule.config', 'Conversations');
         $this->subLayout = '@admin/views/layouts/user';
-        $this->appendPageTitle($title);
+        $this->appendPageTitle(Yii::t('TransitionModule.config', 'Conversations'));
 
-        $dataProvider = new ActiveDataProvider([
-            'query' => Message::find()
-                ->with(['originator', 'users'])
-                ->orderBy(['created_at' => SORT_DESC]),
-            'pagination' => ['pageSize' => 20],
-        ]);
-
-        return $this->render('conversations', [
-            'title' => $title,
-            'dataProvider' => $dataProvider,
-        ]);
+        return $this->render('conversations');
     }
 
     /**

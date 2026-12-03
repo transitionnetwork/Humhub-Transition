@@ -1,53 +1,61 @@
-.btn-ac-Keycloak {
-    white-space: normal !important;
+// Force SSO (disable email login) - https://community.humhub.com/s/theming-appearance/wiki/246/Hide+local+Registration+and+Login+form+to+display+AuthClient+button+only
+// It is also possible redirect directly to SSO login form: https://community.humhub.com/s/installation-and-setup/wiki/80/Configuration+Examples#redirect-local-login-form-to-authclient
+#login-form,
+#auth-choice-panel {
+    max-width: 31.25rem;
 }
 
-// https://community.humhub.com/s/theming-appearance/wiki/246/Hide+local+Registration+and+Login+form+to+display+AuthClient+button+only
-#user-auth-login-modal #tabs,
+.btn-ac-Keycloak {
+    white-space: normal;
+}
+
+// Better: `'user' => ['showLoginForm' => false]` in the `modules` of `protected/config/common.php`
 #create-account-form[data-has-auth-client="0"] #registration-form,
-form[action="/user/auth/login"],
-#register-form,
 #account-login-form,
+#auth-choice-panel p.text-center,
+#user-auth-login-modal #account-login-form-modal,
+#user-auth-login-modal .mt-3 > p.text-center,
+#register-form,
 .or-container {
-    display: none !important;
+    display: none;
 }
 
 .authChoice {
     text-align: center;
 }
 
-// Hide "Download" button in the File module .btn[data-file-download] { display: none; }
-
 #calendar-entry-form a.timeZoneToggle {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: bold;
 }
 
+// `!important`: the container is hidden by the `.d-none` utility, which is not in a layer
 #calendar-entry-form .timeZoneInputContainer {
     display: block !important;
 }
 
 // Darken space description in the Space directory
-.container-cards .card .card-body .card-details {
+.space-card .entity-card-text {
     color: #33373d;
 }
 
 // Add "Pinned" after the pinned icon
 .wall-entry .wall-entry-header .stream-entry-icon-list .icon-pin::after {
-    content: " " attr(data-original-title);
-    margin-right: 5px;
+    content: " " attr(data-bs-title);
+    margin-right: 0.3125rem;
     font-style: normal;
     font-family: Arial, sans-serif;
 }
 
 // Remove red border on pinned posts
-.space-layout-container .pinned-entry > .panel {
-    border-color: var(--panel-border-color);
+// (HumHub 1.20: the Clean Theme sets `--bs-card-border-color` on the pinned card)
+.space-layout-container .pinned-entry > .card {
+    --bs-card-border-color: var(--hh-ct-panel-border-color);
 }
 
 // [#1360] Increase whitespace above & below like/react/comment bar
 .wall-entry-controls {
-    margin: 12px 0 18px 0
+    margin: 0.75rem 0 1.125rem 0;
 }
 
 // Hide "Download" button in the File module
@@ -55,14 +63,13 @@ form[action="/user/auth/login"],
     display: none;
 }
 
-
 // Hide Content attachement buttons
 .contentForm_options .btn_container .btn-group,
 .richtext-create-buttons .btn-group {
     display: none;
 }
 
-
-body {
-    background: #FBF8EF;
+// Page background (light mode only: the dark mode keeps its own)
+:root:not([data-bs-theme="dark"]) body {
+    background-color: #fbf8ef;
 }

@@ -23,7 +23,7 @@ $this->beginBody();
 ?>
     <style>
         body {
-            padding: 15px !important;
+            padding: 1rem !important;
             background-color: transparent;
         }
     </style>

@@ -9,17 +9,23 @@
 
 use humhub\modules\admin\widgets\UserMenu;
 use humhub\modules\content\widgets\WallEntryControls;
+use humhub\modules\user\controllers\AccountController;
+use humhub\modules\user\widgets\AccountProfileMenu;
 use humhub\modules\membersMap\models\MembersMap;
 use humhub\modules\space\models\Membership;
 use humhub\modules\space\models\Space;
 use humhub\modules\transition\Events;
 use humhub\modules\user\models\forms\Registration;
+use yii\base\Controller;
 use yii\db\ActiveRecord;
 
 return [
     'id' => 'transition',
     'class' => humhub\modules\transition\Module::class,
     'namespace' => 'humhub\modules\transition',
+    'urlManagerRules' => [
+        ['pattern' => 'api/v2/transition/conversation', 'route' => 'transition/api/conversation/index', 'verb' => ['GET', 'HEAD']],
+    ],
     'events' => [
         [
             'class' => UserMenu::class,
@@ -58,8 +64,18 @@ return [
         ],
         [
             'class' => WallEntryControls::class,
-            'event' => WallEntryControls::EVENT_BEFORE_RUN,
-            'callback' => [Events::class, 'onWallEntryControlsBeforeRun'],
+            'event' => WallEntryControls::EVENT_RUN,
+            'callback' => [Events::class, 'onWallEntryControlsRun'],
+        ],
+        [
+            'class' => AccountProfileMenu::class,
+            'event' => AccountProfileMenu::EVENT_INIT,
+            'callback' => [Events::class, 'onAccountProfileMenuInit'],
+        ],
+        [
+            'class' => AccountController::class,
+            'event' => Controller::EVENT_BEFORE_ACTION,
+            'callback' => [Events::class, 'onAccountControllerBeforeAction'],
         ],
         [
             'class' => MembersMap::class,

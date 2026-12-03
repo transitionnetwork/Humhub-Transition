@@ -8,3 +8,24 @@
 
 // Define/Overwrite selectors here
 @import "theme";
+
+// People directory: a pastel cover for the people without a banner image, chosen by the last digit of the user ID
+// (the `data-id` of the card's grid cell) - https://helpdesk.transition-space.org/conversation/1427?folder_id=23
+$transition-user-card-covers: (
+  0: #ffb5b5, // Pastel red
+  1: #ffd4b2, // Pastel orange
+  2: #fff4b5, // Pastel yellow
+  3: #b5e6c5, // Pastel green
+  4: #b5d4ff, // Pastel blue
+  5: #e0b5e6, // Pastel purple
+  6: #ffe1ec, // Lighter pink
+  7: #ffe1ec, // Lighter pink
+  8: #e6c9b5, // Pastel brown
+  9: #d9d9d9, // Light gray
+);
+
+@each $digit, $color in $transition-user-card-covers {
+  .entity-grid-cell[data-id$="#{$digit}"] > .user-card .entity-card-cover:not([style*="background-image"]) {
+    background-color: $color;
+  }
+}

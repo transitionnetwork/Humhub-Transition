@@ -8,8 +8,9 @@
 
 use humhub\components\View;
 use humhub\helpers\Html;
-use humhub\modules\admin\widgets\AdminMenu;
 use humhub\modules\space\widgets\SpacePickerField;
+use humhub\widgets\bootstrap\Button;
+use humhub\widgets\ContentCard;
 use yii\helpers\BaseInflector;
 
 /**
@@ -18,17 +19,13 @@ use yii\helpers\BaseInflector;
  * @var $regionItems array
  * @var $defaultSpaces array
  */
-
-AdminMenu::markAsActive(['/admin/default-spaces']);
 ?>
 
-<div class="panel-body">
-    <h4>
-        <?= $title ?>
-    </h4>
-    <div class="text-body-secondary"><?= Yii::t('TransitionModule.config', 'Choose a space for each region. When a user registers a new account, depending on the region he choose, he will become a member to the corresponding space.') ?></div>
-
-    <?= Html::beginForm() ?>
+<?php ContentCard::begin([
+    'title' => $title,
+    'description' => Yii::t('TransitionModule.config', 'Choose a space for each region. When a user registers a new account, depending on the region he choose, he will become a member to the corresponding space.'),
+]) ?>
+    <?= Html::beginForm(options: ['data-ui-addition' => 'acknowledgeForm']) ?>
     <table class="table table-striped table-hover">
         <thead>
         <tr>
@@ -52,6 +49,6 @@ AdminMenu::markAsActive(['/admin/default-spaces']);
         <?php endforeach; ?>
         </tbody>
     </table>
-    <?= Html::saveButton() ?>
+    <?= Button::save()->submit() ?>
     <?= Html::endForm() ?>
-</div>
+<?php ContentCard::end() ?>

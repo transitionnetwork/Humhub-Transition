@@ -20,14 +20,15 @@ use humhub\modules\space\models\Membership;
 use humhub\modules\space\models\Space;
 use humhub\modules\transition\helpers\MembershipHelper;
 use humhub\modules\transition\jobs\SyncAllSpaceHosts;
-use humhub\modules\ui\menu\MenuLink;
-use humhub\modules\ui\menu\WidgetMenuEntry;
 use humhub\modules\user\events\UserEvent;
 use humhub\modules\user\models\Profile;
 use humhub\modules\user\models\ProfileField;
 use humhub\modules\user\models\User;
+use humhub\modules\user\widgets\AccountProfileMenu;
+use humhub\widgets\menu\MenuLink;
 use Throwable;
 use Yii;
+use yii\base\ActionEvent;
 use yii\base\Event;
 use yii\base\InvalidConfigException;
 use yii\helpers\BaseInflector;
@@ -202,27 +203,54 @@ class Events
     /**
      * Content sub-menu: Move "Report" entry to the top
      * https://helpdesk.transition-space.org/conversation/1661?folder_id=23
+     *
+     * On `Menu::EVENT_RUN`, which both the server-rendered menu and the content controls endpoint
+     * (`GET /api/v2/content/<id>/controls`) trigger.
+     *
+     * @param Event $event
      */
-    public static function onWallEntryControlsBeforeRun($event)
+    public static function onWallEntryControlsRun($event)
     {
         /** @var WallEntryControls $menu */
         $menu = $event->sender;
 
-        $reportContentEntry = null;
         foreach ($menu->getEntries() as $entry) {
-            if (!$entry instanceof WidgetMenuEntry) {
-                continue;
+            if ($entry instanceof ReportContentLink) {
+                $entry->setSortOrder(0);
             }
-            if ($entry->getEntryClass() === ReportContentLink::class) {
-                $reportContentEntry = $entry;
-            }
+        }
+    }
+
+    /**
+     * The profile tags are set by the module (a tag per space the user hosts, see
+     * `MembershipHelper`): users don't edit them, so "My Profile" has no "Tags" tab.
+     *
+     * @param Event $event
+     */
+    public static function onAccountProfileMenuInit($event)
+    {
+        /** @var AccountProfileMenu $menu */
+        $menu = $event->sender;
+
+        $entry = $menu->getEntryByUrl(['/user/account/edit-tags']);
+        if ($entry !== null) {
+            $menu->removeEntry($entry);
+        }
+    }
+
+    /**
+     * The page to edit the profile tags leads to the profile form, see onAccountProfileMenuInit()
+     *
+     * @param ActionEvent $event
+     */
+    public static function onAccountControllerBeforeAction($event)
+    {
+        if ($event->action->id !== 'edit-tags') {
+            return;
         }
 
-        if ($reportContentEntry) {
-            $menu->removeEntry($reportContentEntry);
-            $reportContentEntry->setSortOrder(0);
-            $menu->addEntry($reportContentEntry);
-        }
+        $event->isValid = false;
+        $event->result = Yii::$app->response->redirect(['/user/account/edit']);
     }
 
     /**

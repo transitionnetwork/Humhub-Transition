@@ -8,13 +8,18 @@
 
 /**
  * @var $this View
- * @var $overview OverviewWidget
+ * @var $initial array the first page of notifications, see NotificationListService
+ * @var $filters array [{id, title}] the notification categories that can be filtered by
  */
 
 use humhub\assets\AppAsset;
 use humhub\components\View;
 use humhub\modules\cleanTheme\assets\CleanThemeAsset;
-use humhub\modules\notification\widgets\OverviewWidget;
+use humhub\modules\notification\assets\NotificationVueAsset;
+use humhub\modules\notification\services\NotificationListService;
+use humhub\widgets\Icon;
+use humhub\widgets\VueComponent;
+use yii\helpers\Url;
 
 AppAsset::register($this);
 CleanThemeAsset::register($this);
@@ -25,26 +30,28 @@ $this->beginBody();
 ?>
     <style>
         body {
-            padding: 15px !important;
+            padding: 1rem !important;
             background-color: transparent;
         }
     </style>
 
     <div class="container">
-        <div class="row">
-            <div class="col-lg-12 layout-content-container">
-                <div class="panel panel-default">
-                    <div class="panel-heading">
-                        <?= Yii::t('NotificationModule.base', '<strong>Notification</strong> Overview') ?>
-                    </div>
-                    <div class="panel-body">
-                        <?= $overview ?>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <?= VueComponent::widget([
+            'name' => 'NotificationOverview',
+            'assetBundle' => NotificationVueAsset::class,
+            'props' => [
+                'initial' => $initial,
+                'filters' => $filters,
+                'pageSize' => NotificationListService::OVERVIEW_PAGE_SIZE,
+                'settingsUrl' => Url::to(['/notification/user']),
+                'icons' => [
+                    'all' => Icon::get('menu-2')->asString(),
+                    'unseen' => Icon::get('eye-off')->asString(),
+                    'seen' => Icon::get('eye')->asString(),
+                ],
+            ],
+        ]) ?>
     </div>
-
 
 <?php
 $this->endBody();

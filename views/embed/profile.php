@@ -28,7 +28,7 @@ $this->beginBody();
 
     <style>
         body {
-            padding: 15px !important;
+            padding: 1rem !important;
             background-color: transparent;
         }
     </style>
@@ -37,18 +37,18 @@ $this->beginBody();
     <?= Yii::t('TransitionModule.base', 'No user found on Humhub') ?>
 <?php else : ?>
 
-    <a href="<?= $user->createUrl(null, [], true) ?>" style="display: flex;">
-        <div style="margin-right: 15px;"><?= Image::widget([
+    <a href="<?= $user->createUrl(null, [], true) ?>" class="d-flex">
+        <div class="me-3"><?= Image::widget([
             'user' => $user,
             'width' => 60,
             'link' => false,
         ]) ?></div>
-        <div style="display: flex; justify-content: space-between; flex-direction: column;">
-            <div style="font-weight: bold;">
+        <div class="d-flex flex-column justify-content-between">
+            <div class="fw-bold">
                 <?= Badge::light($user->getDisplayNameSub())->right() ?>
                 <?= Html::encode($user->getDisplayName()) ?>
             </div>
-            <div style="padding-bottom: 10px;">
+            <div class="pb-2">
                 <?= Html::encode($user->profile->about) ?>
             </div>
         </div>

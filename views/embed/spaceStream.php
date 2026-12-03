@@ -15,7 +15,7 @@ use humhub\assets\AppAsset;
 use humhub\components\View;
 use humhub\modules\cleanTheme\assets\CleanThemeAsset;
 use humhub\modules\space\models\Space;
-use humhub\modules\stream\widgets\StreamViewer;
+use humhub\modules\content\widgets\stream\StreamViewer;
 
 AppAsset::register($this);
 CleanThemeAsset::register($this);
@@ -26,7 +26,7 @@ $this->beginBody();
 ?>
     <style>
         body {
-            padding: 15px !important;
+            padding: 1rem !important;
             background-color: transparent;
         }
 

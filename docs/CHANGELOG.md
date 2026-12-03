@@ -1,6 +1,22 @@
 Changelog
 =========
 
+3.0.0 (Unreleased)
+------------------
+- Chg: Requires HumHub 1.20 and Clean Theme 3.0.0
+- Enh: Administration > Users > Conversations is a HumHub 1.20 data table (search in the titles, sortable title and creation date columns, rows per page), fed by the new endpoint `GET /api/v2/transition/conversation`; a conversation opens in a dialog from the row menu ("Read the conversation"), which also links to the conversation in the messenger
+- Enh: Administration > Users > Default spaces is a content card and warns about unsaved changes
+- Fix: The embeddable notification overview (`/transition/embed/notification-overview`) shows the HumHub 1.20 notification overview (filters, "Show more" instead of 1000 notifications at once); the notification widgets it used were removed from HumHub 1.20
+- Fix: The "Report" entry is moved to the top of the content menu again (HumHub 1.20 made it a menu link, also in the content menu loaded by the browser)
+- Chg: The profile tags are no longer editable by the users: HumHub 1.20 moved them from the account settings to their own "Tags" tab of "My Profile", which is removed (and its page leads to the profile form); before, the field was hidden in the account settings
+- Fix: The pastel cover of the people without a banner image in the People directory (chosen by the last digit of the user ID) follows the HumHub 1.20 people cards, in the theme's SCSS instead of a copy of the removed people card view
+- Fix: The calendar event of the stream (also with the Events Map module) follows the Calendar module 1.10 view (titles, Tabler icons, online events, participation link) and still shows the end time with the time zone
+- Chg: The theme's SCSS (moved from the custom SCSS of the Clean Theme configuration, which no longer has any) follows the HumHub 1.20 markup (login, people and space cards, pinned content, tooltips, time zone of the event form) and uses rem; the page background colour applies to the light mode only
+- Chg: The space stream of `/transition/embed/space-stream` uses the HumHub 1.20 `StreamViewer` (`humhub\modules\content\widgets\stream`); the embedded pages use rem and Bootstrap utilities
+- Chg: `MenuLink` of the HumHub 1.20 namespace (`humhub\widgets\menu\MenuLink`)
+- Enh: README: the embeddable pages, the login with the SSO only (`showLoginForm`) and the configuration in `config/common.php` (HumHub 1.20)
+- Enh: Unit tests (Codeception)
+
 2.1.0 (Unreleased)
 ------------------
 - Enh: Move custom SCSS to the theme

@@ -2,3 +2,5 @@
 /vendor/
 node_modules
 .php-cs-fixer.cache
+tests/codeception/_output/
+tests/codeception/_support/_generated/
