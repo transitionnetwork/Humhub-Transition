@@ -3,7 +3,7 @@ Changelog
 
 3.0.0 (Unreleased)
 ------------------
-- Chg: Requires HumHub 1.20 and Clean Theme 3.0.0
+- Chg: Requires HumHub 1.20 and Clean Theme 2.7.0
 - Enh: Administration > Users > Conversations is a HumHub 1.20 data table (search in the titles, sortable title and creation date columns, rows per page), fed by the new endpoint `GET /api/v2/transition/conversation`; a conversation opens in a dialog from the row menu ("Read the conversation"), which also links to the conversation in the messenger
 - Enh: Administration > Users > Default spaces is a content card and warns about unsaved changes
 - Fix: The embeddable notification overview (`/transition/embed/notification-overview`) shows the HumHub 1.20 notification overview (filters, "Show more" instead of 1000 notifications at once); the notification widgets it used were removed from HumHub 1.20
