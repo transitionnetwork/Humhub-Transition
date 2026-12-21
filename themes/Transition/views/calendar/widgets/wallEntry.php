@@ -46,7 +46,7 @@ $color = 'var(--bs-secondary-color)';
 
                     $startTime = $formatter->getFormattedStartTime();
                     $endTime = $formatter->getFormattedEndTime();
-                    $endTime .= ' ' . Badge::light(Yii::$app->formatter->timeZone)->sm();
+                    $endTime .= ' ' . Badge::neutral(Yii::$app->formatter->timeZone)->sm();
 
                     $start = $calendarEntry->getStartDateTime();
                     $end = $calendarEntry->getEndDateTime();

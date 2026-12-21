@@ -4,7 +4,7 @@
  * Shared config for all test suites.
  */
 return [
-    'modules' => ['transition'],
+    'modules' => ['clean-theme', 'transition'],
     'fixtures' => [
         'default',
     ],

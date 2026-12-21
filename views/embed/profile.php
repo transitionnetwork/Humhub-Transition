@@ -45,7 +45,7 @@ $this->beginBody();
         ]) ?></div>
         <div class="d-flex flex-column justify-content-between">
             <div class="fw-bold">
-                <?= Badge::light($user->getDisplayNameSub())->right() ?>
+                <?= Badge::neutral($user->getDisplayNameSub())->right() ?>
                 <?= Html::encode($user->getDisplayName()) ?>
             </div>
             <div class="pb-2">
