@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'No user found on Humhub' => '',
+    'No user found on Humhub' => '在 HumHub 上找不到用户',
 ];
