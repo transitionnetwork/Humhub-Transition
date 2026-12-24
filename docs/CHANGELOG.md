@@ -22,6 +22,9 @@ Changelog
 
 2.1.0 (Unreleased)
 ------------------
+
+> In your configuration, rename `spaceAdminsGroupId` to `spaceHostsGroupId`; the theme is renamed `Transition`: check that it is the active theme
+
 - Enh: Move custom SCSS to the theme
 - Fix: Compatibility with HumHub 1.19
 - Chg: Rename `Module::$spaceAdminsGroupId` to `Module::$spaceHostsGroupId`
