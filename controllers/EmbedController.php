@@ -33,15 +33,26 @@ class EmbedController extends Controller
         return $this->renderPartial('spaceStream', ['space' => $space]);
     }
 
-    public function actionProfile($username = null, $email = null)
+    /**
+     * The user of the embedded profile: only an active user whose profile the visitor may see, as the page is open
+     * to guests
+     */
+    public static function findVisibleUser(?string $username, ?string $email): ?User
     {
         $user = null;
         if ($username) {
-            $user = User::findOne(['username' => $username]);
+            $user = User::find()->visible()->andWhere(['user.username' => $username])->one();
         }
         if ($email) {
-            $user = User::findOne(['email' => $email]);
+            $user = User::find()->visible()->andWhere(['user.email' => $email])->one();
         }
+
+        return $user;
+    }
+
+    public function actionProfile($username = null, $email = null)
+    {
+        $user = static::findVisibleUser($username, $email);
 
         if ($user) {
             Yii::$app->user->setReturnUrl($user->createUrl(null, [], true));

@@ -19,7 +19,7 @@ use Yii;
 
 class Module extends ContentContainerModule
 {
-    public const THEME_NAME = 'transition';
+    public const THEME_NAME = 'Transition';
 
     /**
      * @var string defines the icon

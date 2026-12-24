@@ -37,12 +37,13 @@ use yii\helpers\BaseInflector;
         <?php foreach ($regionItems as $regionKey => $regionLabel): ?>
             <?php $regionKey = BaseInflector::slug($regionKey); ?>
             <tr>
-                <th scope="row"><?= $regionLabel ?></th>
+                <th scope="row"><?= Html::encode($regionLabel) ?></th>
                 <td>
                     <?= SpacePickerField::widget([
                         'name' => 'space-' . $regionKey,
                         'maxSelection' => 5,
                         'selection' => $defaultSpaces[$regionKey] ?? [],
+                        'options' => ['aria-label' => $regionLabel],
                     ]) ?>
                 </td>
             </tr>

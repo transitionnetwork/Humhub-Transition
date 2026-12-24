@@ -13,7 +13,6 @@ use humhub\helpers\ControllerHelper;
 use humhub\modules\admin\permissions\ManageUsers;
 use humhub\modules\admin\widgets\UserMenu;
 use humhub\modules\content\widgets\WallEntryControls;
-use humhub\modules\legal\Module;
 use humhub\modules\membersMap\models\MembersMap;
 use humhub\modules\reportcontent\widgets\ReportContentLink;
 use humhub\modules\space\models\Membership;
@@ -59,14 +58,16 @@ class Events
             ]));
         }
 
-        $menu->addEntry(new MenuLink([
-            'label' => Yii::t('TransitionModule.config', 'Conversations'),
-            'url' => ['/transition/admin/conversations'],
-            'sortOrder' => 2010,
-            'isActive' => ControllerHelper::isActivePath('transition', 'admin', 'conversations')
-                || ControllerHelper::isActivePath('transition', 'admin', 'conversation-detail'),
-            'isVisible' => true,
-        ]));
+        if (Yii::$app->hasModule('mail')) {
+            $menu->addEntry(new MenuLink([
+                'label' => Yii::t('TransitionModule.config', 'Conversations'),
+                'url' => ['/transition/admin/conversations'],
+                'sortOrder' => 2010,
+                'isActive' => ControllerHelper::isActivePath('transition', 'admin', 'conversations')
+                    || ControllerHelper::isActivePath('transition', 'admin', 'conversation-detail'),
+                'isVisible' => true,
+            ]));
+        }
     }
 
 
@@ -192,11 +193,9 @@ class Events
             return;
         }
 
-        /** @var Space $space */
-        $space = $event->sender;
-
+        // The tag of the old name is removed, the hosts get the one of the new name
         Yii::$app->queue->push(new SyncAllSpaceHosts([
-            'tagFieldToRemove' => $space->name,
+            'tagFieldToRemove' => $event->changedAttributes['name'],
         ]));
     }
 

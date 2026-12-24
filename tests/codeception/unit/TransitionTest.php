@@ -10,11 +10,13 @@
 namespace humhub\modules\transition\tests\codeception\unit;
 
 use humhub\components\listing\ListContext;
+use humhub\helpers\ThemeHelper;
 use humhub\modules\mail\models\Message;
 use humhub\modules\post\models\Post;
 use humhub\modules\transition\components\ConversationTable;
 use humhub\modules\transition\controllers\api\ConversationController;
 use humhub\modules\transition\Events;
+use humhub\modules\transition\Module;
 use humhub\modules\user\controllers\AccountController;
 use humhub\modules\user\models\User;
 use humhub\modules\user\widgets\AccountProfileMenu;
@@ -162,5 +164,12 @@ class TransitionTest extends HumHubDbTestCase
 
         $this->assertSame(0, $report->getSortOrder());
         $this->assertSame($report, $menu->getEntries()[0]);
+    }
+
+    public function testTheModuleFindsItsTheme(): void
+    {
+        $theme = ThemeHelper::getThemeByName(Module::THEME_NAME);
+        $this->assertNotNull($theme);
+        $this->assertStringStartsWith(Yii::getAlias('@transition'), $theme->getBasePath());
     }
 }

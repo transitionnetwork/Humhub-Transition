@@ -48,7 +48,8 @@ class MembershipHelper
 
         // Update user tags (As a Space host user, for each space where the user is an admin or moderator, a tag of the space name is attached to the user account)
         $spaceTags = array_map(static fn(Space $space) => $space->name, Space::findAll(['status' => Space::STATUS_ENABLED]));
-        $user->tagsField = array_diff((array)$user->tagsField, $spaceTags, ($tagFieldToRemove ? [] : [$tagFieldToRemove])); // don't remove `(array)` in front of `$user->tagsField` as it could be null
+        // `tagsField` is only set when a form loaded it: start from the stored tags otherwise, so the other tags are kept
+        $user->tagsField = array_values(array_diff((array)($user->tagsField ?? $user->getTags()), $spaceTags, ($tagFieldToRemove ? [$tagFieldToRemove] : [])));
         if ($isSpaceHost) {
             /** @var Membership $membership */
             foreach ($membershipQuery->each() as $membership) {
